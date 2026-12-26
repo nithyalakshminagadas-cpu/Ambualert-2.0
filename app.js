@@ -509,3 +509,128 @@ showMessage(
 
 console.log("AmbuAlert 3.0 initialized successfully.");
 console.log("Districts loaded:", districts.length);
+// ==========================================
+// AMBULANCE DIRECTORY - OFFICIAL DISTRICT DATA
+// Source: TNHSP / EMRI March 2026 report
+// ==========================================
+
+const ambulanceDistrictData = [
+  { district: "Ariyalur", als: 4, bls: 15, nls: 1, total: 20, bikes: 0 },
+  { district: "Chengalpattu", als: 22, bls: 44, nls: 1, total: 68, bikes: 2 },
+  { district: "Chennai", als: 18, bls: 47, nls: 4, total: 70, bikes: 13 },
+  { district: "Coimbatore", als: 11, bls: 52, nls: 2, total: 66, bikes: 4 },
+  { district: "Cuddalore", als: 11, bls: 43, nls: 2, total: 56, bikes: 1 },
+  { district: "Dharmapuri", als: 6, bls: 21, nls: 2, total: 29, bikes: 0 },
+  { district: "Dindigul", als: 7, bls: 29, nls: 2, total: 38, bikes: 1 },
+  { district: "Erode", als: 8, bls: 37, nls: 2, total: 47, bikes: 1 },
+  { district: "Kallakurichi", als: 5, bls: 24, nls: 2, total: 31, bikes: 0 },
+  { district: "Kancheepuram", als: 11, bls: 24, nls: 1, total: 36, bikes: 0 },
+  { district: "Kanniyakumari", als: 4, bls: 13, nls: 1, total: 18, bikes: 0 },
+  { district: "Karur", als: 4, bls: 14, nls: 1, total: 19, bikes: 0 },
+  { district: "Krishnagiri", als: 6, bls: 30, nls: 3, total: 39, bikes: 1 },
+  { district: "Madurai", als: 11, bls: 32, nls: 2, total: 46, bikes: 2 },
+  { district: "Mayiladuthurai", als: 4, bls: 11, nls: 1, total: 16, bikes: 0 },
+  { district: "Nagapattinam", als: 4, bls: 13, nls: 1, total: 18, bikes: 0 },
+  { district: "Namakkal", als: 8, bls: 18, nls: 2, total: 28, bikes: 0 },
+  { district: "Nilgiris", als: 9, bls: 30, nls: 2, total: 41, bikes: 0 },
+  { district: "Perambalur", als: 5, bls: 11, nls: 1, total: 17, bikes: 0 },
+  { district: "Pudukkottai", als: 9, bls: 27, nls: 2, total: 38, bikes: 1 },
+  { district: "Ramanathapuram", als: 6, bls: 23, nls: 2, total: 31, bikes: 0 },
+  { district: "Ranipet", als: 4, bls: 15, nls: 1, total: 20, bikes: 0 },
+  { district: "Salem", als: 7, bls: 43, nls: 2, total: 52, bikes: 2 },
+  { district: "Sivaganga", als: 7, bls: 23, nls: 2, total: 32, bikes: 1 },
+  { district: "Tenkasi", als: 6, bls: 14, nls: 1, total: 21, bikes: 0 },
+  { district: "Thanjavur", als: 9, bls: 26, nls: 2, total: 37, bikes: 2 },
+  { district: "Theni", als: 6, bls: 18, nls: 2, total: 26, bikes: 1 },
+  { district: "Thiruvallur", als: 12, bls: 60, nls: 2, total: 74, bikes: 2 },
+  { district: "Thiruvannamalai", als: 12, bls: 36, nls: 2, total: 50, bikes: 1 },
+  { district: "Thiruvarur", als: 5, bls: 16, nls: 1, total: 22, bikes: 0 },
+  { district: "Thoothukudi", als: 8, bls: 16, nls: 2, total: 26, bikes: 0 },
+  { district: "Tiruchirappalli", als: 13, bls: 31, nls: 2, total: 46, bikes: 1 },
+  { district: "Tirunelveli", als: 6, bls: 15, nls: 1, total: 22, bikes: 1 },
+  { district: "Tirupattur", als: 7, bls: 20, nls: 2, total: 29, bikes: 0 },
+  { district: "Tiruppur", als: 10, bls: 21, nls: 2, total: 33, bikes: 1 },
+  { district: "Vellore", als: 6, bls: 19, nls: 1, total: 26, bikes: 1 },
+  { district: "Villupuram", als: 8, bls: 30, nls: 1, total: 39, bikes: 2 },
+  { district: "Virudhunagar", als: 8, bls: 16, nls: 2, total: 26, bikes: 0 }
+];
+
+const ambulanceTableBody =
+  document.getElementById("ambulanceTableBody");
+
+const ambulanceDistrictSearch =
+  document.getElementById("ambulanceDistrictSearch");
+
+const ambulanceTypeFilter =
+  document.getElementById("ambulanceTypeFilter");
+
+function displayAmbulanceDirectory() {
+  if (!ambulanceTableBody) return;
+
+  const searchText =
+    ambulanceDistrictSearch.value.trim().toLowerCase();
+
+  const selectedType =
+    ambulanceTypeFilter.value;
+
+  const filteredData = ambulanceDistrictData.filter(item => {
+    const matchesDistrict =
+      item.district.toLowerCase().includes(searchText);
+
+    let matchesType = true;
+
+    if (selectedType === "als") matchesType = item.als > 0;
+    if (selectedType === "bls") matchesType = item.bls > 0;
+    if (selectedType === "nls") matchesType = item.nls > 0;
+
+    return matchesDistrict && matchesType;
+  });
+
+  ambulanceTableBody.innerHTML = "";
+
+  if (filteredData.length === 0) {
+    ambulanceTableBody.innerHTML = `
+      <tr>
+        <td colspan="6">No district found.</td>
+      </tr>
+    `;
+    return;
+  }
+
+  filteredData.forEach(item => {
+    const row = document.createElement("tr");
+
+    row.innerHTML = `
+      <td>${item.district}</td>
+      <td>${item.als}</td>
+      <td>${item.bls}</td>
+      <td>${item.nls}</td>
+      <td>${item.total}</td>
+      <td>${item.bikes || "—"}</td>
+    `;
+
+    ambulanceTableBody.appendChild(row);
+  });
+}
+
+if (ambulanceDistrictSearch) {
+  ambulanceDistrictSearch.addEventListener(
+    "input",
+    displayAmbulanceDirectory
+  );
+}
+
+if (ambulanceTypeFilter) {
+  ambulanceTypeFilter.addEventListener(
+    "change",
+    displayAmbulanceDirectory
+  );
+}
+
+displayAmbulanceDirectory();
+
+console.log(
+  "AmbuAlert ambulance directory loaded:",
+  ambulanceDistrictData.length,
+  "districts"
+);
