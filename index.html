@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AmbuAlert 3.0 | Tamil Nadu Emergency Network</title>
+
+  <link rel="stylesheet" href="style.css">
+
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+  >
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  >
+</head>
+
+<body>
+
+  <header class="topbar">
+    <a class="brand" href="#">
+      <span class="brand-icon">✚</span>
+      <span>
+        <strong>AmbuAlert</strong>
+        <small>EMERGENCY NETWORK · TAMIL NADU</small>
+      </span>
+    </a>
+
+    <div class="top-actions">
+      <span class="status"><i></i> SYSTEM ONLINE</span>
+      <button id="languageBtn" class="outline-btn">தமிழ்</button>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <section class="hero">
+      <div class="hero-content">
+        <span class="eyebrow">SMART EMERGENCY ASSISTANCE</span>
+        <h1 id="heroTitle">Emergency Help,<br><span>One Click Away.</span></h1>
+        <p id="heroText">
+          Find nearby hospitals across Tamil Nadu and explore emergency
+          healthcare locations through one simple platform.
+        </p>
+
+        <div class="hero-actions">
+          <button class="primary-btn" id="gpsBtn">◎ Use My Location</button>
+          <a class="secondary-btn" href="#hospitalSection">Find Hospitals ↓</a>
+        </div>
+      </div>
+
+      <div class="hero-card">
+        <div class="pulse-icon">✚</div>
+        <p>EMERGENCY CONTACT</p>
+        <a href="tel:108" class="emergency-number">108</a>
+        <small>Ambulance Emergency Helpline</small>
+        <a href="tel:112" class="secondary-emergency">National Emergency: 112</a>
+      </div>
+    </section>
+
+    <section class="notice">
+      <span>ⓘ</span>
+      <p>
+        AmbuAlert is an academic prototype. For real emergencies, call 108
+        or 112. Hospital listings may be incomplete or outdated.
+      </p>
+    </section>
+
+    <section class="stats-grid">
+      <div class="stat-card">
+        <span class="stat-icon">⌖</span>
+        <div>
+          <strong>38</strong>
+          <small>Districts Covered</small>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <span class="stat-icon">✚</span>
+        <div>
+          <strong id="hospitalCount">0</strong>
+          <small>Hospitals Found</small>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <span class="stat-icon">◎</span>
+        <div>
+          <strong id="districtCount">38</strong>
+          <small>District Options</small>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <span class="stat-icon">↗</span>
+        <div>
+          <strong>24/7</strong>
+          <small>Emergency Helplines</small>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="hospitalSection">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">HEALTHCARE DIRECTORY</span>
+          <h2>Find Hospitals</h2>
+          <p>Search hospitals by district and explore their map locations.</p>
+        </div>
+      </div>
+
+      <div class="search-panel">
+        <div class="field">
+          <label for="districtSelect">Select District</label>
+          <select id="districtSelect">
+            <option value="">Choose a district</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="hospitalSearch">Hospital Name</label>
+          <input
+            type="search"
+            id="hospitalSearch"
+            placeholder="Search hospital name..."
+          >
+        </div>
+
+        <div class="field">
+          <label for="typeFilter">Hospital Type</label>
+          <select id="typeFilter">
+            <option value="all">All Types</option>
+            <option value="hospital">Hospitals</option>
+            <option value="clinic">Clinics</option>
+            <option value="doctors">Doctors</option>
+          </select>
+        </div>
+
+        <button id="searchBtn" class="primary-btn search-btn">Search</button>
+      </div>
+
+      <div class="map-layout">
+        <div class="map-panel">
+          <div class="map-heading">
+            <div>
+              <strong>Interactive Hospital Map</strong>
+              <small id="mapStatus">Select a district to explore locations</small>
+            </div>
+            <span class="map-live"><i></i> MAP</span>
+          </div>
+          <div id="map"></div>
+        </div>
+
+        <div class="results-panel">
+          <div class="results-heading">
+            <h3>Hospital Directory</h3>
+            <span id="resultCount">0 results</span>
+          </div>
+
+          <div id="hospitalList" class="hospital-list">
+            <div class="empty-state">
+              <span>⌖</span>
+              <h3>Select a district</h3>
+              <p>Choose a Tamil Nadu district and click Search to find mapped healthcare locations.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section ambulance-section">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">EMERGENCY TRANSPORT</span>
+          <h2>Ambulance Assistance</h2>
+          <p>Emergency contact information and ambulance service access.</p>
+        </div>
+      </div>
+
+      <div class="ambulance-card">
+        <div class="ambulance-symbol">🚑</div>
+        <div class="ambulance-info">
+          <h3>108 Ambulance Service</h3>
+          <p>For ambulance assistance in Tamil Nadu, contact the official emergency helpline.</p>
+        </div>
+        <a href="tel:108" class="call-btn">Call 108</a>
+      </div>
+
+      <p class="data-note">
+        Live ambulance vehicle numbers, driver details, availability and GPS
+        positions are not publicly connected to this prototype. No sample
+        vehicle is presented as a real ambulance.
+      </p>
+    </section>
+
+    <section class="section features-section">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">PLATFORM FEATURES</span>
+          <h2>Designed for Quick Access</h2>
+        </div>
+      </div>
+
+      <div class="feature-grid">
+        <article class="feature-card">
+          <span>📍</span>
+          <h3>Location Assistance</h3>
+          <p>Use browser GPS to view your approximate position on the map.</p>
+        </article>
+
+        <article class="feature-card">
+          <span>🏥</span>
+          <h3>Hospital Explorer</h3>
+          <p>Explore mapped healthcare locations district by district.</p>
+        </article>
+
+        <article class="feature-card">
+          <span>🗺️</span>
+          <h3>Interactive Map</h3>
+          <p>View hospital markers and open directions using map services.</p>
+        </article>
+
+        <article class="feature-card">
+          <span>🌐</span>
+          <h3>District Coverage</h3>
+          <p>Choose from all 38 districts of Tamil Nadu.</p>
+        </article>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="footer-brand">✚ AmbuAlert 3.0</div>
+    <p>Smart Emergency Assistance Platform · Tamil Nadu</p>
+    <p class="footer-small">
+      Academic Project Prototype | Not an official emergency dispatch system
+    </p>
+  </footer>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="app.js"></script>
+
+</body>
+</html>
