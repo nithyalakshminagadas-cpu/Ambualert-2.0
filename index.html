@@ -171,30 +171,90 @@
       </div>
     </section>
 
-    <section class="section ambulance-section">
-      <div class="section-heading">
-        <div>
-          <span class="eyebrow">EMERGENCY TRANSPORT</span>
-          <h2>Ambulance Assistance</h2>
-          <p>Emergency contact information and ambulance service access.</p>
-        </div>
-      </div>
+    <!-- AMBULANCE DIRECTORY -->
+<section class="section" id="ambulanceDirectory">
 
-      <div class="ambulance-card">
-        <div class="ambulance-symbol">🚑</div>
-        <div class="ambulance-info">
-          <h3>108 Ambulance Service</h3>
-          <p>For ambulance assistance in Tamil Nadu, contact the official emergency helpline.</p>
-        </div>
-        <a href="tel:108" class="call-btn">Call 108</a>
-      </div>
+  <div class="section-heading">
+    <div>
+      <span class="eyebrow">TAMIL NADU · 38 DISTRICTS</span>
+      <h2>🚑 Ambulance Directory</h2>
+      <p>Explore district-wise ambulance fleet information.</p>
+    </div>
+  </div>
 
-      <p class="data-note">
-        Live ambulance vehicle numbers, driver details, availability and GPS
-        positions are not publicly connected to this prototype. No sample
-        vehicle is presented as a real ambulance.
-      </p>
-    </section>
+  <div class="ambulance-summary">
+    <div class="fleet-card">
+      <strong>1,353</strong>
+      <span>Total Reported Fleet</span>
+    </div>
+
+    <div class="fleet-card">
+      <strong>977</strong>
+      <span>BLS Ambulances</span>
+    </div>
+
+    <div class="fleet-card">
+      <strong>307</strong>
+      <span>ALS Ambulances</span>
+    </div>
+
+    <div class="fleet-card">
+      <strong>65</strong>
+      <span>Neonatal Ambulances</span>
+    </div>
+  </div>
+
+  <div class="ambulance-search">
+    <input
+      type="search"
+      id="ambulanceDistrictSearch"
+      placeholder="Search district..."
+    >
+
+    <select id="ambulanceTypeFilter">
+      <option value="all">All Ambulance Types</option>
+      <option value="als">Advanced Life Support (ALS)</option>
+      <option value="bls">Basic Life Support (BLS)</option>
+      <option value="nls">Neonatal Life Support (NLS)</option>
+    </select>
+  </div>
+
+  <div class="directory-info">
+    District-wise fleet figures. These are not live ambulance availability.
+  </div>
+
+  <div class="ambulance-table-wrapper">
+    <table class="ambulance-table">
+      <thead>
+        <tr>
+          <th>District</th>
+          <th>ALS</th>
+          <th>BLS</th>
+          <th>NLS</th>
+          <th>Total</th>
+          <th>FR Bikes</th>
+        </tr>
+      </thead>
+
+      <tbody id="ambulanceTableBody"></tbody>
+    </table>
+  </div>
+
+  <p class="ambulance-source">
+    Source: Tamil Nadu Health Systems Project / EMRI.
+    Verify the figures against the published report before presenting them as official.
+  </p>
+
+  <div class="ambulance-emergency">
+    <div>
+      <h3>Need Emergency Ambulance Assistance?</h3>
+      <p>Call the official 108 emergency ambulance service.</p>
+    </div>
+
+    <a href="tel:108">CALL 108</a>
+  </div>
+
+</section>
 
     <section class="section features-section">
       <div class="section-heading">
