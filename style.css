@@ -709,3 +709,164 @@ footer p {
     grid-template-columns: 1fr;
   }
 }
+/* AMBULANCE DIRECTORY */
+
+.ambulance-summary {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  margin-bottom: 22px;
+}
+
+.fleet-card {
+  padding: 20px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+.fleet-card strong {
+  display: block;
+  font-size: 27px;
+  color: var(--cyan);
+}
+
+.fleet-card span {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.ambulance-search {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 13px;
+  margin-bottom: 15px;
+}
+
+.ambulance-search input,
+.ambulance-search select {
+  width: 100%;
+  min-height: 46px;
+  padding: 12px;
+  color: var(--text);
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  outline: none;
+}
+
+.ambulance-search input:focus,
+.ambulance-search select:focus {
+  border-color: var(--blue);
+}
+
+.directory-info {
+  padding: 13px;
+  margin-bottom: 15px;
+  border-radius: 9px;
+  color: #e7c982;
+  background: rgba(130, 94, 26, 0.12);
+  border: 1px solid #735b2d;
+  font-size: 12px;
+}
+
+.ambulance-table-wrapper {
+  overflow-x: auto;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+.ambulance-table {
+  width: 100%;
+  min-width: 600px;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.ambulance-table th {
+  background: #1b2b43;
+  color: var(--cyan);
+  padding: 15px;
+  font-size: 12px;
+}
+
+.ambulance-table td {
+  padding: 14px 15px;
+  font-size: 12px;
+  border-top: 1px solid var(--border);
+}
+
+.ambulance-table tr:hover {
+  background: var(--panel-light);
+}
+
+.ambulance-table td:first-child {
+  font-weight: 700;
+}
+
+.ambulance-table td:nth-child(5) {
+  color: var(--green);
+  font-weight: 800;
+}
+
+.ambulance-source {
+  color: var(--muted);
+  font-size: 11px;
+  margin-top: 13px;
+}
+
+.ambulance-source a {
+  color: var(--cyan);
+  text-decoration: underline;
+}
+
+.ambulance-emergency {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin-top: 22px;
+  padding: 22px;
+  background: rgba(255, 83, 100, 0.08);
+  border: 1px solid rgba(255, 83, 100, 0.3);
+  border-radius: 12px;
+}
+
+.ambulance-emergency h3 {
+  font-size: 15px;
+}
+
+.ambulance-emergency p {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.ambulance-emergency a {
+  background: var(--red);
+  color: white;
+  padding: 11px 22px;
+  border-radius: 8px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+@media (max-width: 700px) {
+  .ambulance-summary {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .ambulance-search {
+    grid-template-columns: 1fr;
+  }
+
+  .ambulance-emergency {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .ambulance-emergency a {
+    width: 100%;
+    text-align: center;
+  }
+}
